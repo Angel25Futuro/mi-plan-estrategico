@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Plan Estratégico 14 Meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F4F1EB;color:#1C1C1A;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+:root{--bg:#F4F1EB;--card:#FFFFFF;--card2:#F9F7F3;--border:#DDD9CF;--border2:#EDEAE3;--text:#1C1C1A;--t2:#6B6760;--t3:#A09D95;--green:#2A5235;--greenl:#E6EFE8;--greend:#1A3523;--red:#7A3030;--redl:#F8EAEA;--amber:#6B4F1A;--amberl:#FBF2E2;--blue:#243F6B;--bluel:#E4ECF8;--purple:#4E3E80;--purplel:#EDEAF8;--rust:#7A3A28;--rustl:#F8EDE8;--r:12px;--r2:8px}
+.wrap{max-width:960px;margin:0 auto;padding:1.5rem 1rem 5rem}
+.hdr{margin-bottom:1.75rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.hdr-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.hdr h1{font-family:'Lora',Georgia,serif;font-size:clamp(1.25rem,4vw,1.75rem);font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.hdr p{font-size:0.85rem;color:var(--t2);margin-top:0.25rem}
+.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.today-pill{background:#7A3030;color:#fff;font-size:0.68rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:20px;white-space:nowrap;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.55}}
+.sync-status{font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:20px;white-space:nowrap;font-weight:500}
+.sync-ok{background:#E6EFE8;color:#2A5235}
+.sync-saving{background:#FBF2E2;color:#6B4F1A}
+.sync-err{background:#F8EAEA;color:#7A3030}
+.sync-loading{background:#EDEAE3;color:#6B6760}
+.phase-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:1.2rem;padding-bottom:4px}
+.phase-scroll::-webkit-scrollbar{display:none}
+.phase-row{display:flex;gap:6px;width:max-content;padding-right:1rem}
+.ptab{font-family:'Source Sans 3',sans-serif;font-size:0.78rem;font-weight:600;padding:0.42rem 0.85rem;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--t2);cursor:pointer;white-space:nowrap;-webkit-appearance:none;transition:background 0.15s,border-color 0.15s,color 0.15s}
+.ptab.on{background:var(--green);color:#fff;border-color:var(--green)}
+.mnav{display:flex;align-items:center;gap:0.65rem;margin-bottom:1.2rem}
+.marr{width:42px;height:42px;min-width:42px;border-radius:var(--r2);border:1.5px solid var(--border);background:var(--card);color:var(--t2);font-size:1.25rem;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-appearance:none;transition:background 0.15s;line-height:1;user-select:none;-webkit-user-select:none}
+.marr:active{background:var(--card2);transform:scale(0.94)}
+.mname{font-family:'Lora',serif;font-size:clamp(0.9rem,2.8vw,1.1rem);font-weight:600;flex:1;text-align:center;min-width:0}
+.mpill{font-size:0.7rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:20px;background:var(--greenl);color:var(--green);white-space:nowrap;flex-shrink:0}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.2rem}
+@media(min-width:540px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.met{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:0.85rem 1rem}
+.met-l{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--t2);margin-bottom:0.2rem}
+.met-v{font-family:'Lora',serif;font-size:1.25rem;font-weight:600;line-height:1.2}
+.met-s{font-size:0.68rem;color:var(--t3);margin-top:0.18rem}
+.prog-wrap{margin-bottom:1.4rem}
+.prog-top{display:flex;justify-content:space-between;margin-bottom:0.35rem}
+.prog-top span{font-size:0.8rem;color:var(--t2)}.prog-top strong{font-size:0.85rem;font-weight:600;color:var(--green)}
+.prog-bar{width:100%;height:8px;background:var(--border2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:var(--green);border-radius:4px;transition:width 0.35s ease}
+.inc-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1rem;margin-bottom:1.2rem}
+.inc-ttl{font-size:0.75rem;font-weight:600;color:var(--t2);margin-bottom:0.85rem;text-transform:uppercase;letter-spacing:0.04em}
+.inc-row{display:flex;align-items:center;gap:10px;margin-bottom:0.55rem}
+.inc-lbl{font-size:0.78rem;color:var(--t2);min-width:50px}
+.inc-track{flex:1;height:12px;background:var(--border2);border-radius:6px;overflow:hidden}
+.inc-fill{height:100%;border-radius:6px;transition:width 0.35s}
+.inc-val{font-size:0.8rem;font-weight:600;min-width:54px;text-align:right}
+.inc-inp-row{margin-top:0.75rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inc-inp-row label{font-size:0.76rem;color:var(--t2)}
+.inc-inp{width:96px;padding:6px 9px;border:1.5px solid var(--border);border-radius:var(--r2);font-size:0.875rem;font-family:inherit;color:var(--text);background:var(--bg);-webkit-appearance:none}
+.inc-inp:focus{outline:none;border-color:var(--green)}
+.vtabs{display:flex;gap:4px;background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);padding:4px;margin-bottom:1.2rem}
+.vtab{flex:1;padding:0.48rem;border:none;background:transparent;font-size:0.8rem;font-weight:600;color:var(--t2);cursor:pointer;border-radius:calc(var(--r) - 2px);-webkit-appearance:none;font-family:inherit;transition:background 0.15s,color 0.15s}
+.vtab.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.vtab:active{opacity:0.7}
+.tasks-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1rem;margin-bottom:1.2rem}
+.card-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem}
+.card-ttl{font-family:'Lora',serif;font-size:0.975rem;font-weight:600}
+.card-cnt{font-size:0.73rem;color:var(--t3)}
+.task{display:flex;align-items:flex-start;gap:10px;padding:0.65rem 0;border-bottom:1px solid var(--border2)}
+.task:last-child{border-bottom:none}
+.chk{width:24px;height:24px;min-width:24px;border-radius:6px;border:2px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;transition:background 0.15s,border-color 0.15s;flex-shrink:0}
+.chk:active{transform:scale(0.88)}
+.chk.on{background:var(--green);border-color:var(--green)}
+.chk.on::after{content:'';display:block;width:5px;height:9px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px)}
+.task-txt{font-size:0.875rem;line-height:1.5;flex:1;color:var(--text)}
+.task-txt.done{text-decoration:line-through;color:var(--t3)}
+.tag{font-size:0.67rem;font-weight:600;padding:0.17rem 0.48rem;border-radius:5px;white-space:nowrap;flex-shrink:0;margin-top:3px}
+.tag-l{background:var(--bluel);color:var(--blue)}.tag-a{background:var(--greenl);color:var(--green)}
+.tag-j{background:var(--amberl);color:var(--amber)}.tag-c{background:var(--rustl);color:var(--rust)}.tag-v{background:var(--redl);color:var(--red)}
+.sec-div{display:flex;align-items:center;gap:10px;margin-bottom:0.9rem}
+.sec-div::before{content:'';width:4px;height:20px;background:var(--purple);border-radius:2px;flex-shrink:0}
+.sec-div span{font-family:'Lora',serif;font-size:0.975rem;font-weight:600}
+.sims-wrap{display:flex;flex-direction:column;gap:12px}
+.sim-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1rem}
+.sim-top{display:flex;justify-content:space-between;align-items:flex-start;gap:0.7rem;margin-bottom:0.45rem}
+.sim-name{font-family:'Lora',serif;font-size:0.95rem;font-weight:600;line-height:1.3;flex:1}
+.sim-date{background:var(--purplel);color:var(--purple);font-size:0.7rem;font-weight:700;padding:0.2rem 0.58rem;border-radius:6px;white-space:nowrap;flex-shrink:0}
+.sim-desc{font-size:0.81rem;color:var(--t2);line-height:1.5;margin-bottom:0.65rem}
+.sim-diff{display:flex;align-items:center;gap:6px;margin-bottom:0.8rem}
+.sim-diff span{font-size:0.7rem;color:var(--t3)}
+.dots{display:flex;gap:4px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--border2)}.dot.on{background:var(--purple)}
+.sim-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sim-btn{display:inline-flex;align-items:center;gap:5px;padding:0.5rem 1rem;border-radius:var(--r2);background:var(--purple);color:#fff;font-size:0.8rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;-webkit-appearance:none;transition:background 0.15s}
+.sim-btn:active{opacity:0.75;transform:scale(0.96)}
+.sim-btn.done-st{background:var(--border2);color:var(--t3);text-decoration:line-through;pointer-events:none}
+.sim-chk{display:flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--t3);cursor:pointer}
+.sim-chk input{width:16px;height:16px;accent-color:var(--purple);cursor:pointer;flex-shrink:0}
+/* Loading overlay */
+.overlay{position:fixed;inset:0;background:rgba(244,241,235,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:1rem}
+.overlay.hide{display:none}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay p{font-size:0.9rem;color:var(--t2);font-family:'Lora',serif}
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(16px);font-size:0.78rem;font-weight:500;padding:0.48rem 1.1rem;border-radius:20px;opacity:0;transition:opacity 0.25s,transform 0.25s;pointer-events:none;white-space:nowrap;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast-ok{background:var(--green);color:#fff}
+.toast-err{background:var(--red);color:#fff}
+@media(min-width:768px){
+  .wrap{padding:2rem 1.5rem 4rem}
+  .ptab:hover:not(.on){background:#EEE9DF;border-color:#BBB7AE}
+  .marr:hover{background:#EEE9DF;color:var(--text)}
+  .sim-btn:hover:not(.done-st){background:#3D2F68;transform:translateY(-1px)}
+  .chk:hover:not(.on){border-color:var(--green)}
+}
+</style>
+</head>
+<body>
+
+<!-- Loading overlay -->
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <p>Cargando tu progreso...</p>
+</div>
+
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div><h1>Plan Estrat&#233;gico &#183; 14 meses</h1><p>Mayo 2026 &#8212; Junio 2027 &#183; Sincronizado en todos tus dispositivos</p></div>
+      <div class="hdr-right">
+        <div class="today-pill" id="todayPill">&#9679; EMPIEZA HOY</div>
+        <div class="sync-status sync-loading" id="syncStatus">Conectando...</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase-scroll"><div class="phase-row" id="phaseRow"></div></div>
+  <div class="mnav">
+    <button class="marr" id="bPrev" type="button" aria-label="Mes anterior">&#8592;</button>
+    <span class="mname" id="mName">&#160;</span>
+    <span class="mpill" id="mPhase">&#160;</span>
+    <button class="marr" id="bNext" type="button" aria-label="Mes siguiente">&#8594;</button>
+  </div>
+  <div class="metrics" id="metGrid"></div>
+  <div class="prog-wrap"><div class="prog-top"><span>Progreso del mes</span><strong id="progPct">0%</strong></div><div class="prog-bar"><div class="prog-fill" id="progFill"></div></div></div>
+  <div id="incArea"></div>
+  <div class="vtabs"><button class="vtab on" id="vTT" type="button">Tareas del mes</button><button class="vtab" id="vTS" type="button">Simulaciones</button></div>
+  <div id="tArea"></div>
+  <div id="sArea" style="display:none"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── SUPABASE CONFIG ── */
+var SB_URL = "https://iyzuvtsbxytrcxgosfyc.supabase.co";
+var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5enV2dHNieHl0cmN4Z29zZnljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg2ODk5NTMsImV4cCI6MjA5NDI2NTk1M30.Ra68DVuk6i8zgtDyR-1FD2UjHBoYcpeA8NkbRZXNeRU";
+var USER_ID = "usuario_principal"; /* clave fija — un solo usuario */
+
+/* ── PLAN DATA ── */
+var D=[
+{n:"Mayo 2026",p:0,mt:[{l:"Tutorial Claude",v:"En curso",s:"terminar esta semana"},{l:"Asesor fiscal",v:"Pendiente",s:"pedir cita YA"},{l:"Dominio web",v:"No",s:"elegir nombre"},{l:"LinkedIn nuevo",v:"No",s:"crear cuenta"}],inc:{t:0},
+tk:[{t:"Terminar tutorial Claude de Adri\u00e1n S\u00e1enz",g:"l"},{t:"Practicar con Claude 30 min/d\u00eda",g:"l"},{t:"Leer: As\u00ed se domina el mundo (Pedro Ba\u00f1os)",g:"l"},{t:"Buscar asesor fiscal/mercantil en Burgos y pedir cita",g:"j"},{t:"Elegir nombre comercial para tu marca",g:"a"},{t:"Comprobar disponibilidad del dominio web elegido",g:"a"},{t:"Crear cuenta LinkedIn profesional NUEVA",g:"a"},{t:"Crear canal YouTube profesional",g:"a"},{t:"Crear cuenta newsletter en Substack o Beehiiv",g:"a"},{t:"Escribir borrador de tu historia profesional con Claude",g:"c"}],
+si:[{d:"18 May",n:"Tu propuesta en 2 minutos",de:"Coincides con un empresario en un evento. 2 minutos para explicar qu\u00e9 haces. Claude eval\u00faa tu pitch.",df:1,pr:"Eres mi mentor de emprendimiento. Simulaci\u00f3n: act\u00faa como un empresario que acabo de conocer en un evento de networking en Burgos. Me preguntas a qu\u00e9 me dedico. Tengo que explicar mi propuesta de valor en menos de 2 minutos. Despu\u00e9s eval\u00faa mi respuesta y dame feedback concreto. Mi perfil: t\u00e9cnico de telecomunicaciones retirado del ej\u00e9rcito espa\u00f1ol, 61 a\u00f1os, liderazgo y gesti\u00f3n pol\u00edtica local, quiero posicionarme como asesor estrat\u00e9gico que ayuda a directivos a tomar mejores decisiones usando IA, geopolit\u00edca y liderazgo."},
+{d:"25 May",n:"Caf\u00e9 con excompa\u00f1ero: explica tu cambio",de:"Un antiguo compa\u00f1ero del ej\u00e9rcito te pregunta qu\u00e9 est\u00e1s haciendo ahora. Explica tu transici\u00f3n sin sonar forzado.",df:1,pr:"Eres mi mentor. Simulaci\u00f3n: act\u00faa como antiguo compa\u00f1ero m\u00edo del ej\u00e9rcito espa\u00f1ol, ahora director de operaciones en empresa de log\u00edstica. Nos encontramos despu\u00e9s de a\u00f1os y me preguntas qu\u00e9 estoy haciendo. S\u00e9 natural y ligeramente esc\u00e9ptico. Despu\u00e9s dame feedback sobre c\u00f3mo he manejado la conversaci\u00f3n."}]},
+
+{n:"Junio 2026",p:0,mt:[{l:"SL en proceso",v:"No",s:"iniciar"},{l:"Web b\u00e1sica",v:"No",s:"publicar"},{l:"Posts LinkedIn",v:"0/4",s:"1 por semana"},{l:"Newsletter",v:"0/1",s:"primer env\u00edo"}],inc:{t:0},
+tk:[{t:"Leer: Transformaci\u00f3n Digital (Jes\u00fas A. Lacoste)",g:"l"},{t:"Leer: Conversaciones Cruciales (Kerry Patterson)",g:"l"},{t:"Curso b\u00e1sico LinkedIn profesional (YouTube gratis)",g:"l"},{t:"Practicar con Claude a diario",g:"l"},{t:"Iniciar constituci\u00f3n de la SL (tras consulta fiscal)",g:"j"},{t:"Dise\u00f1ar y publicar web b\u00e1sica (Carrd.co o Wix)",g:"a"},{t:"Publicar 4 posts en LinkedIn (1 por semana)",g:"c"},{t:"Redactar y enviar primer n\u00famero de newsletter",g:"c"},{t:"Crear documento de presentaci\u00f3n de servicios",g:"c"},{t:"Preparar estructura de tu primer taller con Claude",g:"a"}],
+si:[{d:"8 Jun",n:"El directivo que te desaf\u00eda",de:"Un director industrial te pregunta c\u00f3mo puedes ayudarle si no conoces su sector. Redirige hacia tus fortalezas.",df:2,pr:"Eres mi mentor. Simulaci\u00f3n: act\u00faa como director general de empresa de fabricaci\u00f3n met\u00e1lica en Valladolid, 45 empleados. Alguien te habl\u00f3 de m\u00ed. Tu primera pregunta: \u00bfT\u00fa qu\u00e9 sabes de fabricaci\u00f3n industrial? S\u00e9 directo e impaciente. Eval\u00faa mi desempe\u00f1o con puntuaci\u00f3n 1-10."},
+{d:"22 Jun",n:"El esc\u00e9ptico de la IA",de:"Un empresario tradicional cree que la IA es una moda. Argumenta con calma sin ponerte t\u00e9cnico.",df:2,pr:"Eres mi mentor. Simulaci\u00f3n: act\u00faa como empresario de 58 a\u00f1os, due\u00f1o de 3 ferrer\u00edas en Castilla y Le\u00f3n. Crees que la IA es una moda pasajera. S\u00e9 resistente pero no imposible. Eval\u00faa mi capacidad de persuasi\u00f3n."},
+{d:"29 Jun",n:"Prepara tu primer v\u00eddeo de YouTube",de:"Antes de grabar, Claude revisa tu gui\u00f3n de 2 minutos y simula el feedback de un espectador exigente.",df:2,pr:"Eres mi mentor. Ay\u00fadame a preparar mi primer v\u00eddeo de presentaci\u00f3n para YouTube, m\u00e1ximo 2 minutos. Primero escribe el gui\u00f3n: qui\u00e9n soy, qu\u00e9 ofrezco, por qu\u00e9 confiar en m\u00ed. Mi perfil: t\u00e9cnico telecomunicaciones, retirado del ej\u00e9rcito espa\u00f1ol, exconcejal de Burgos, 61 a\u00f1os, apasionado del an\u00e1lisis geopol\u00edtico. Despu\u00e9s eval\u00faa el gui\u00f3n como espectador exigente."}]},
+
+{n:"Julio 2026",p:1,mt:[{l:"Contactos activados",v:"0/20",s:"de tu red"},{l:"Sesiones gratuitas",v:"0/5",s:"ofrecidas"},{l:"Suscriptores NL",v:"0",s:"creciendo"},{l:"V\u00eddeos YouTube",v:"0/3",s:"publicados"}],inc:{t:0},
+tk:[{t:"Leer: El dominio mundial (Pedro Ba\u00f1os)",g:"l"},{t:"Leer: Enamorarse del futuro (Miquel Llad\u00f3)",g:"l"},{t:"Explorar Perplexity AI y Gamma para presentaciones",g:"l"},{t:"Contactar personalmente a 20 personas de tu red",g:"v"},{t:"Ofrecer 3-5 sesiones de asesoramiento gratuitas",g:"v"},{t:"Publicar 2-3 posts por semana en LinkedIn",g:"c"},{t:"Enviar newsletter quincenal",g:"c"},{t:"Grabar y publicar 2-3 v\u00eddeos cortos en YouTube",g:"c"}],
+si:[{d:"10 Jul",n:"Sesi\u00f3n de descubrimiento con Roberto",de:"Roberto tiene una distribuidora en Valladolid. Caf\u00e9 informal. Objetivo: escuchar sus problemas. No vender.",df:3,pr:"Eres mi mentor. Simulaci\u00f3n completa: act\u00faa como Roberto Iglesias, 54 a\u00f1os, due\u00f1o de distribuidora de materiales de construcci\u00f3n en Valladolid, 28 empleados, 4M\u20ac facturaci\u00f3n. Estamos en caf\u00e9ter\u00eda. Empiezas: Bueno, Paco me dijo que ten\u00eda que conocerte... Mantiene 5 turnos. Eval\u00faa mi desempe\u00f1o."},
+{d:"24 Jul",n:"El cierre suave: de gratuito a pago",de:"Ya hiciste sesi\u00f3n gratuita con Carmen. Ahora hay que proponer colaboraci\u00f3n de pago.",df:3,pr:"Eres mi mentor. Simulaci\u00f3n de cierre: act\u00faa como Carmen, 47 a\u00f1os, directora consultora RRHH Burgos, 8 empleados. Hace 2 semanas tuvimos sesi\u00f3n gratuita. Le gust\u00f3. Ahora me llama para continuar. Yo necesito convertirlo en propuesta de pago. S\u00e9 receptiva pero pregunta por precio. Eval\u00faa mi cierre."}]},
+
+{n:"Agosto 2026",p:1,mt:[{l:"Posts LinkedIn",v:"0",s:"acumulados"},{l:"Webinar sept.",v:"No",s:"preparado"},{l:"Taller dise\u00f1ado",v:"No",s:"estructura lista"},{l:"Art\u00edculo largo",v:"0/1",s:"borrador"}],inc:{t:0},
+tk:[{t:"Leer: Gu\u00eda estrat\u00e9gica transf. digital (David Rogers)",g:"l"},{t:"Profundizar en herramientas IA (Perplexity, Gamma)",g:"l"},{t:"Preparar webinar de septiembre completo con Claude",g:"a"},{t:"Dise\u00f1ar estructura y contenido del primer taller",g:"a"},{t:"Escribir primer art\u00edculo de opini\u00f3n largo (1.500+ palabras)",g:"c"},{t:"Seguir publicando: LinkedIn + YouTube + newsletter",g:"c"}],
+si:[{d:"7 Ago",n:"Simula tu webinar: preguntas dif\u00edciles",de:"Primer webinar en directo. Tres tipos de asistentes te hacen preguntas inc\u00f3modas.",df:3,pr:"Eres mi mentor. Simulaci\u00f3n de webinar: act\u00faa como 3 asistentes a mi webinar C\u00f3mo la geopolit\u00edca afecta a tu negocio en 2027. (1) joven que sabe m\u00e1s de IA que yo, (2) empresaria que quiere soluciones ya, (3) empresario mayor que no entiende. Alterna los 3. Eval\u00faa mi gesti\u00f3n."},
+{d:"21 Ago",n:"Presentar tu primera propuesta formal",de:"Claude te ayuda a redactar tu primera propuesta y despu\u00e9s simula la reuni\u00f3n de presentaci\u00f3n.",df:4,pr:"Eres mi mentor. Ejercicio en 2 fases. FASE 1: Ay\u00fadame a redactar propuesta de asesoramiento para empresa distribuci\u00f3n alimentaria Burgos, 35 empleados. Servicios, duraci\u00f3n, precio y entregables. FASE 2: Simula la reuni\u00f3n: act\u00faa como el empresario que lee la propuesta y pregunta por precio y resultados."}]},
+
+{n:"Septiembre 2026",p:2,mt:[{l:"Webinar p\u00fablico",v:"No",s:"ejecutar"},{l:"Primer cliente pago",v:"No",s:"objetivo"},{l:"Ingresos",v:"0\u20ac",s:"obj: 300-500\u20ac"},{l:"Propuestas",v:"0",s:"enviadas"}],inc:{t:400},
+tk:[{t:"Ejecutar primer webinar gratuito abierto",g:"a"},{t:"Captar suscriptores en el webinar",g:"v"},{t:"Convertir al menos 1 sesi\u00f3n gratuita en cliente pago",g:"v"},{t:"Enviar propuestas comerciales a 2-3 leads",g:"v"},{t:"Asistir a al menos 1 evento de networking",g:"v"},{t:"Seguir LinkedIn + YouTube + newsletter",g:"c"}],
+si:[{d:"15 Sep",n:"Defender tu precio: no cedas",de:"El primer cliente quiere pagar la mitad. Defiende tu valor sin perder al cliente.",df:4,pr:"Eres mi mentor. Simulaci\u00f3n de negociaci\u00f3n: act\u00faa como empresario agroalimentario en Le\u00f3n, 50 empleados. Mi asesoramiento mensual cuesta 500\u20ac. T\u00fa ofreces 250\u20ac. S\u00e9 duro pero razonable. Eval\u00faa si defiendo mi valor sin perder al cliente."}]},
+
+{n:"Octubre 2026",p:2,mt:[{l:"Taller ejecutado",v:"No",s:"primero"},{l:"Clientes pago",v:"0/2",s:"acumulados"},{l:"Ingresos",v:"0\u20ac",s:"obj: 600-800\u20ac"},{l:"Art\u00edculo prensa",v:"0/1",s:"publicado"}],inc:{t:700},
+tk:[{t:"Ejecutar primer taller de pago",g:"a"},{t:"Segundo webinar p\u00fablico",g:"a"},{t:"Asistir a 1-2 eventos de networking",g:"v"},{t:"Publicar primer art\u00edculo en prensa digital",g:"c"},{t:"Contactar nuevos leads de tu red",g:"v"},{t:"Seguir LinkedIn + YouTube + newsletter",g:"c"}],
+si:[{d:"12 Oct",n:"Gestiona tu primer taller con grupo dif\u00edcil",de:"8 directivos en sala. Perfiles muy distintos. Practica mantener el control.",df:4,pr:"Eres mi mentor. Simulaci\u00f3n de taller: imparto Liderazgo en tiempos de incertidumbre a 8 directivos. Act\u00faa como 4: (1) Luis 62a\u00f1os que interrumpe, (2) Marta 38 callada y esc\u00e9ptica, (3) Javier 50 que quiere soluciones ya, (4) Ana 45 entusiasta que se desvl\u00eda. Simula 20 minutos. Eval\u00faa mi gesti\u00f3n."}]},
+
+{n:"Noviembre 2026",p:2,mt:[{l:"Ingresos mes",v:"0\u20ac",s:"obj: 800-1.000\u20ac"},{l:"Clientes activos",v:"0/3",s:"asesoramiento"},{l:"Ingresos acumul.",v:"0\u20ac",s:"7 meses"},{l:"Libro",v:"0%",s:"esquema definido"}],inc:{t:900},
+tk:[{t:"Revisi\u00f3n completa del primer semestre (mayo-nov)",g:"a"},{t:"Balance econ\u00f3mico real vs objetivo",g:"a"},{t:"Ajustar servicios y tarifas seg\u00fan feedback",g:"a"},{t:"Definir esquema del libro",g:"c"},{t:"Planificar diciembre 2026-junio 2027 con datos reales",g:"a"},{t:"Mantener ritmo de contenido",g:"c"}],
+si:[{d:"15 Nov",n:"Revisi\u00f3n de tu primer semestre",de:"Claude como mentor senior te hace evaluaci\u00f3n exigente de los primeros 6 meses.",df:3,pr:"Eres mi mentor senior con 20 a\u00f1os lanzando consultores. Hazme revisi\u00f3n de mis primeros 6 meses. Preguntas inc\u00f3modas sobre: ingresos reales, cartera, contenido, miedos y excusas. S\u00e9 exigente pero constructivo. Dame 3 prioridades para diciembre."}]},
+
+{n:"Diciembre 2026",p:3,mt:[{l:"Ingresos",v:"0\u20ac",s:"obj: 1.000\u20ac"},{l:"Programa trimestral",v:"No",s:"lanzar"},{l:"Libro",v:"0%",s:"escritura iniciada"},{l:"Clientes",v:"0/4",s:"objetivo"}],inc:{t:1000},
+tk:[{t:"Preparar contenido fuerte para lanzamiento enero",g:"c"},{t:"Lanzar programa de asesoramiento trimestral",g:"v"},{t:"Empezar escritura del libro (3-4 horas/semana)",g:"c"},{t:"Tercer webinar p\u00fablico",g:"a"},{t:"Objetivo: 4 clientes de asesoramiento",g:"v"}],
+si:[{d:"10 Dic",n:"Vender un paquete trimestral",de:"Un empresario interesado quiere el precio a la mitad. Negocia sin ceder demasiado.",df:4,pr:"Eres mi mentor. Simulaci\u00f3n: act\u00faa como director empresa constructora Burgos, 40 empleados. Te interesa mi programa trimestral a 1.200\u20ac/mes. Ofreces 700\u20ac. S\u00e9 exigente pero con inter\u00e9s real. Eval\u00faa si defiendo el valor del paquete."}]},
+
+{n:"Enero 2027",p:3,mt:[{l:"Ingresos",v:"0\u20ac",s:"obj: 1.200\u20ac"},{l:"Webinars/mes",v:"0/2",s:"1 gratis + 1 pago"},{l:"Libro",v:"0%",s:"avanzando"},{l:"Clientes",v:"0/5",s:"objetivo"}],inc:{t:1200},
+tk:[{t:"Lanzamiento fuerte de a\u00f1o: campa\u00f1a enero",g:"v"},{t:"2 webinars este mes (1 gratuito + 1 de pago)",g:"a"},{t:"Avanzar escritura del libro",g:"c"},{t:"Explorar colaboraciones con otros profesionales",g:"v"},{t:"Objetivo: 5 clientes activos de asesoramiento",g:"v"}],
+si:[{d:"15 Ene",n:"Entrevista en podcast: habla de ti",de:"Te invitan a un podcast sobre liderazgo. Practica sin sonar ensayado.",df:3,pr:"Eres mi mentor. Simulaci\u00f3n de entrevista en podcast espa\u00f1ol de liderazgo. Me entrevistas 15 minutos: trayectoria ej\u00e9rcito-asesoramiento, qu\u00e9 ofrezco, c\u00f3mo la IA cambia el juego, visi\u00f3n geopol\u00edtica. Eval\u00faa mi presencia y credibilidad."}]},
+
+{n:"Febrero 2027",p:3,mt:[{l:"Ingresos",v:"0\u20ac",s:"obj: 1.500\u20ac"},{l:"Taller externo",v:"0/1",s:"fuera de Burgos"},{l:"Libro",v:"0%",s:"avanzando"},{l:"Mercado FR",v:"No",s:"explorado"}],inc:{t:1500},
+tk:[{t:"Primer taller fuera de Burgos o 100% online",g:"a"},{t:"Publicar art\u00edculo en medio de \u00e1mbito nacional",g:"c"},{t:"Avanzar en escritura del libro",g:"c"},{t:"Evaluar mercado fran\u00e9fono: contactos en Francia",g:"v"},{t:"Mantener ritmo: LinkedIn + YouTube + newsletter",g:"c"}],
+si:[{d:"14 Feb",n:"Sesi\u00f3n de asesoramiento en franc\u00e9s",de:"Empresario de Lyon te contact\u00f3 por LinkedIn. Toda la sesi\u00f3n en franc\u00e9s.",df:4,pr:"Tu es mon mentor. Simulation en fran\u00e7ais: agis comme entrepreneur de Lyon, 52 ans, PME logistique 40 salari\u00e9s. Toute la conversation en fran\u00e7ais professionnel. \u00c9value ma capacit\u00e9 en fran\u00e7ais des affaires."}]},
+
+{n:"Marzo 2027",p:3,mt:[{l:"Clientes estables",v:"0/5",s:"m\u00ednimo activos"},{l:"Ingresos",v:"0\u20ac",s:"obj: 1.700\u20ac"},{l:"Libro",v:"0%",s:"objetivo 50%"},{l:"Meses restantes",v:"3",s:"para transici\u00f3n"}],inc:{t:1700},
+tk:[{t:"Tener al menos 5 clientes estables de asesoramiento",g:"v"},{t:"Intensificar actividad comercial pre-transici\u00f3n",g:"v"},{t:"Libro: alcanzar el 50% del borrador",g:"c"},{t:"Ingresos objetivo: 1.500-2.000\u20ac/mes",g:"a"},{t:"Revisar y ajustar plan para los \u00faltimos 3 meses",g:"a"}],
+si:[{d:"10 Mar",n:"Crisis: cliente a punto de irse",de:"Tu cliente llama molesto. El \u00faltimo informe era gen\u00e9rico. Quiere cancelar.",df:5,pr:"Eres mi mentor. Simulaci\u00f3n de crisis: act\u00faa como cliente m\u00edo, director empresa constructora, 2 meses contratado. Llama molesto: el \u00faltimo informe era demasiado gen\u00e9rico. Piensa en cancelar. S\u00e9 duro pero dale oportunidad. Eval\u00faa mi gesti\u00f3n del conflicto."}]},
+
+{n:"Abril 2027",p:4,mt:[{l:"Ingresos",v:"0\u20ac",s:"obj: 2.000\u20ac"},{l:"Programa insignia",v:"No",s:"creado"},{l:"Libro",v:"0%",s:"borrador completo"},{l:"Procesos",v:"No",s:"sistematizados"}],inc:{t:2000},
+tk:[{t:"Sistematizar: plantillas de propuestas y contratos",g:"a"},{t:"Crear metodolog\u00eda de trabajo documentada",g:"a"},{t:"Crear programa insignia (curso online o mentoring grupal)",g:"a"},{t:"Terminar borrador completo del libro",g:"c"},{t:"Objetivo de ingresos: 2.000\u20ac/mes",g:"v"}],
+si:[{d:"15 Abr",n:"Pitch ante la C\u00e1mara de Comercio",de:"15 empresarios que no te conocen. 20 minutos para convencerles.",df:5,pr:"Eres mi mentor. Simulaci\u00f3n institucional: act\u00faa como moderador y 3 empresarios en sesi\u00f3n de C\u00e1mara de Comercio de Burgos. Presento mi servicio. 20 min + 10 preguntas. Nadie me conoce. Preguntas duras. Eval\u00faa mi capacidad de vender ante grupo desconocido."}]},
+
+{n:"Mayo 2027",p:4,mt:[{l:"Libro",v:"0%",s:"editorial contactada"},{l:"Evento propio",v:"No",s:"organizado"},{l:"Ingresos",v:"0\u20ac",s:"obj: 2.200\u20ac"},{l:"Seguidores LI",v:"0",s:"acumulados"}],inc:{t:2200},
+tk:[{t:"Enviar propuesta a editorial o preparar Amazon KDP",g:"c"},{t:"Organizar evento presencial propio (foro o jornada)",g:"a"},{t:"Usar el evento para captar clientes y visibilidad",g:"v"},{t:"Mantener y ampliar cartera de clientes",g:"v"}],
+si:[{d:"12 May",n:"Reuni\u00f3n con editorial: vende tu libro",de:"Una editorial te concede 20 minutos. Practica convencerles de publicar tu libro.",df:4,pr:"Eres mi mentor. Simulaci\u00f3n editorial: act\u00faa como editor de editorial espa\u00f1ola de negocios. He enviado propuesta de libro sobre liderazgo, geopolit\u00edca e IA. 20 min de videollamada. Preguntas: por qu\u00e9 este libro, qu\u00e9 me diferencia de Pedro Ba\u00f1os, qui\u00e9n es mi audiencia, qu\u00e9 plataforma tengo. Eval\u00faa la solidez de mi pitch."}]},
+
+{n:"Junio 2027",p:4,mt:[{l:"Ingresos mes",v:"0\u20ac",s:"obj: 2.500\u20ac"},{l:"Clientes totales",v:"0",s:"en 14 meses"},{l:"Conversi\u00f3n",v:"0%",s:"propuestas aceptadas"},{l:"Transici\u00f3n",v:"Julio 2027",s:"dedicaci\u00f3n plena"}],inc:{t:2500},
+tk:[{t:"Evaluaci\u00f3n completa de los 14 meses de plan",g:"a"},{t:"Redactar plan para el segundo a\u00f1o con dedicaci\u00f3n plena",g:"a"},{t:"\u00daltimo mes con cargo pol\u00edtico \u2014 cierre de etapa",g:"a"},{t:"Tener base s\u00f3lida para escalar desde julio 2027",g:"a"}],
+si:[{d:"20 Jun",n:"Tu discurso de lanzamiento final",de:"30 personas de tu red. 5 minutos para anunciar tu nueva etapa. La simulaci\u00f3n m\u00e1s importante.",df:5,pr:"Eres mi mentor. Simulaci\u00f3n FINAL. He dejado el cargo pol\u00edtico y lanzo oficialmente mi actividad. Act\u00faa como p\u00fablico de 30 personas: empresarios, exmilitares, contactos pol\u00edticos y amigos. Tengo 5 minutos para anunciar qui\u00e9n soy ahora y qu\u00e9 ofrezco. Despu\u00e9s 3-4 personas hacen preguntas. Esta es mi evaluaci\u00f3n final de 14 meses. S\u00e9 exigente."}]}
+];
+
+var PH=["Fase 0: Arranque","Fase 1: Cimientos","Fase 2: Lanzamiento","Fase 3: Crecimiento","Fase 4: Consolidaci\u00f3n"];
+var PR=[[0,1],[2,3],[4,5,6],[7,8,9,10],[11,12,13]];
+var TL={l:"Aprendizaje",a:"Acci\u00f3n",j:"Legal",c:"Contenido",v:"Comercial"};
+var TC={l:"tag-l",a:"tag-a",j:"tag-j",c:"tag-c",v:"tag-v"};
+var cur=0, vw="t", ST=null, saveTimer=null;
+
+/* ── SUPABASE HELPERS ── */
+function sbHeaders(){return{"Content-Type":"application/json","apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY};}
+
+function sbInit(){
+  /* Create table if not exists via RPC not available on free tier — we use upsert directly */
+  sbLoad();
+}
+
+function sbLoad(){
+  var url=SB_URL+"/rest/v1/progreso?user_id=eq."+USER_ID+"&select=*";
+  fetch(url,{method:"GET",headers:sbHeaders()})
+    .then(function(r){return r.json();})
+    .then(function(rows){
+      if(rows && rows.length>0 && rows[0].data){
+        try{ST=JSON.parse(rows[0].data);}catch(e){ST=defaultState();}
+      } else {
+        ST=defaultState();
+        sbSaveNow(); /* primer uso: guardar estado inicial */
+      }
+      hideOverlay();
+      render();
+    })
+    .catch(function(e){
+      console.warn("Supabase no disponible, usando localStorage",e);
+      ST=loadLocal();
+      setSyncStatus("err","Sin conexión — datos locales");
+      hideOverlay();
+      render();
+    });
+}
+
+function sbSaveNow(){
+  if(!ST) return;
+  setSyncStatus("saving","Guardando...");
+  var url=SB_URL+"/rest/v1/progreso";
+  var body=JSON.stringify({user_id:USER_ID, data:JSON.stringify(ST)});
+  fetch(url,{method:"POST",headers:Object.assign({},sbHeaders(),{"Prefer":"resolution=merge-duplicates"}),body:body})
+    .then(function(r){
+      if(r.ok||r.status===201||r.status===200||r.status===204){
+        setSyncStatus("ok","Sincronizado \u2713");
+        saveLocal(); /* backup local */
+        showToast("Guardado en la nube \u2713","ok");
+      } else {
+        return r.text().then(function(t){
+          /* tabla no existe todavía */
+          if(t.indexOf("does not exist")>-1 || t.indexOf("relation")>-1){
+            sbCreateTable();
+          } else {
+            setSyncStatus("err","Error al guardar");
+            saveLocal();
+          }
+        });
+      }
+    })
+    .catch(function(){
+      setSyncStatus("err","Sin conexión");
+      saveLocal();
+      showToast("Guardado localmente","ok");
+    });
+}
+
+function sbCreateTable(){
+  /* Usar SQL via rpc exec — si no está disponible, notificar al usuario */
+  var url=SB_URL+"/rest/v1/rpc/exec_sql";
+  var sql="CREATE TABLE IF NOT EXISTS progreso (user_id TEXT PRIMARY KEY, data TEXT, updated_at TIMESTAMPTZ DEFAULT now());";
+  fetch(url,{method:"POST",headers:sbHeaders(),body:JSON.stringify({sql:sql})})
+    .then(function(){sbSaveNow();})
+    .catch(function(){
+      setSyncStatus("err","Crea la tabla en Supabase (ver instrucciones)");
+      saveLocal();
+    });
+}
+
+/* ── LOCAL STORAGE BACKUP ── */
+var LSK="plan14_backup";
+function saveLocal(){try{localStorage.setItem(LSK,JSON.stringify(ST));}catch(e){}}
+function loadLocal(){try{var r=localStorage.getItem(LSK);if(r)return JSON.parse(r);}catch(e){}return defaultState();}
+
+function defaultState(){
+  return{
+    t:D.map(function(m){return m.tk.map(function(){return false;})}),
+    s:D.map(function(m){return m.si.map(function(){return false;})}),
+    i:D.map(function(){return 0;})
+  };
+}
+
+/* ── SYNC STATUS UI ── */
+function setSyncStatus(type,msg){
+  var el=document.getElementById("syncStatus");
+  if(!el)return;
+  el.className="sync-status sync-"+type;
+  el.textContent=msg;
+}
+
+function hideOverlay(){
+  var o=document.getElementById("overlay");
+  if(o)o.classList.add("hide");
+}
+
+/* ── SAVE WITH DEBOUNCE (500ms) ── */
+function scheduleSave(){
+  if(saveTimer)clearTimeout(saveTimer);
+  saveTimer=setTimeout(sbSaveNow,500);
+}
+
+/* ── TOAST ── */
+function showToast(msg,type){
+  var t=document.getElementById("toast");
+  if(!t)return;
+  t.textContent=msg;
+  t.className="toast toast-"+(type||"ok")+" show";
+  setTimeout(function(){t.classList.remove("show");},2000);
+}
+
+/* ── NAVIGATION ── */
+function go(d){cur=Math.max(0,Math.min(D.length-1,cur+d));render();window.scrollTo(0,0);}
+function goPhase(p){cur=PR[p][0];render();window.scrollTo(0,0);}
+function setVw(v){
+  vw=v;
+  document.getElementById("vTT").className="vtab"+(v==="t"?" on":"");
+  document.getElementById("vTS").className="vtab"+(v==="s"?" on":"");
+  document.getElementById("tArea").style.display=v==="t"?"":"none";
+  document.getElementById("sArea").style.display=v==="s"?"":"none";
+}
+
+/* ── INTERACTIONS ── */
+function togTask(i){ST.t[cur][i]=!ST.t[cur][i];render();scheduleSave();}
+function togSim(i,v){ST.s[cur][i]=v;render();scheduleSave();}
+function updInc(v){ST.i[cur]=parseInt(v)||0;render();scheduleSave();}
+
+/* ── RENDER ── */
+function render(){
+  if(!ST)return;
+  var m=D[cur];
+  var tp=document.getElementById("todayPill");
+  if(tp)tp.style.display=cur===0?"inline-block":"none";
+  var pr=document.getElementById("phaseRow");
+  if(pr){var h="";for(var i=0;i<PH.length;i++)h+='<button class="ptab'+(m.p===i?" on":"")+'" type="button" onclick="goPhase('+i+')">'+PH[i]+'</button>';pr.innerHTML=h;}
+  var mn=document.getElementById("mName"),mp=document.getElementById("mPhase");
+  if(mn)mn.textContent="Mes "+(cur+1)+" \u2014 "+m.n;
+  if(mp)mp.textContent=PH[m.p];
+  var bp=document.getElementById("bPrev"),bn=document.getElementById("bNext");
+  if(bp)bp.style.visibility=cur===0?"hidden":"visible";
+  if(bn)bn.style.visibility=cur===D.length-1?"hidden":"visible";
+  var mg=document.getElementById("metGrid");
+  if(mg){var h="";for(var i=0;i<m.mt.length;i++){var x=m.mt[i];h+='<div class="met"><div class="met-l">'+x.l+'</div><div class="met-v">'+x.v+'</div><div class="met-s">'+x.s+'</div></div>';}mg.innerHTML=h;}
+  var ts=ST.t[cur],dn=0;for(var i=0;i<ts.length;i++)if(ts[i])dn++;
+  var pct=ts.length?Math.round(dn/ts.length*100):0;
+  var pl=document.getElementById("progPct"),pf=document.getElementById("progFill");
+  if(pl)pl.textContent=pct+"%";if(pf)pf.style.width=pct+"%";
+  var ia=document.getElementById("incArea");
+  if(ia){
+    if(m.inc.t>0){
+      var rp=Math.min(100,Math.round(ST.i[cur]/m.inc.t*100));
+      ia.innerHTML='<div class="inc-card"><div class="inc-ttl">Ingresos vs objetivo del mes</div>'
+        +'<div class="inc-row"><span class="inc-lbl">Real</span><div class="inc-track"><div class="inc-fill" style="width:'+rp+'%;background:#2A5235"></div></div><span class="inc-val">'+ST.i[cur]+'\u20ac</span></div>'
+        +'<div class="inc-row"><span class="inc-lbl">Objetivo</span><div class="inc-track"><div class="inc-fill" style="width:100%;background:#DDD9CF"></div></div><span class="inc-val">'+m.inc.t+'\u20ac</span></div>'
+        +'<div class="inc-inp-row"><label>Actualizar ingresos reales:</label>'
+        +'<input class="inc-inp" type="number" inputmode="numeric" value="'+ST.i[cur]+'" onchange="updInc(this.value)"></div></div>';
+    }else{ia.innerHTML="";}
+  }
+  var ta=document.getElementById("tArea");
+  if(ta){
+    var h='<div class="tasks-card"><div class="card-hdr"><span class="card-ttl">Tareas del mes</span><span class="card-cnt">'+dn+"/"+ts.length+' completadas</span></div>';
+    for(var i=0;i<m.tk.length;i++){var tk=m.tk[i],d2=ts[i];h+='<div class="task"><button class="chk'+(d2?" on":"")+'" type="button" onclick="togTask('+i+')" aria-label="Tarea '+(i+1)+'"></button><span class="task-txt'+(d2?" done":"")+'">'+tk.t+'</span><span class="tag '+TC[tk.g]+'">'+TL[tk.g]+'</span></div>';}
+    h+='</div>';ta.innerHTML=h;
+  }
+  var sa=document.getElementById("sArea");
+  if(sa){
+    var ss=ST.s[cur];
+    var h='<div class="sec-div"><span>Simulaciones programadas</span></div><div class="sims-wrap">';
+    for(var i=0;i<m.si.length;i++){
+      var sv=m.si[i],isd=ss[i],dots="";
+      for(var j=0;j<5;j++)dots+='<div class="dot'+(j<sv.df?" on":"")+'"></div>';
+      var lnk="https://claude.ai/new?q="+encodeURIComponent(sv.pr);
+      h+='<div class="sim-card">'
+        +'<div class="sim-top"><div class="sim-name">'+sv.n+'</div><span class="sim-date">'+sv.d+'</span></div>'
+        +'<div class="sim-desc">'+sv.de+'</div>'
+        +'<div class="sim-diff"><span>Dificultad:</span><div class="dots">'+dots+'</div></div>'
+        +'<div class="sim-actions">'
+        +'<a href="'+lnk+'" target="_blank" rel="noopener noreferrer" class="sim-btn'+(isd?" done-st":"")+'">&#8599; '+(isd?"Completada":"Iniciar en Claude")+'</a>'
+        +'<label class="sim-chk"><input type="checkbox" '+(isd?"checked ":"")+'onchange="togSim('+i+',this.checked)"> Hecha</label>'
+        +'</div></div>';
+    }
+    h+='</div>';sa.innerHTML=h;
+  }
+}
+
+/* ── WIRE EVENTS ── */
+document.getElementById("bPrev").addEventListener("click",function(){go(-1);});
+document.getElementById("bNext").addEventListener("click",function(){go(1);});
+document.getElementById("vTT").addEventListener("click",function(){setVw("t");});
+document.getElementById("vTS").addEventListener("click",function(){setVw("s");});
+
+/* ── BOOT ── */
+sbInit();
+</script>
+</body>
+</html>
